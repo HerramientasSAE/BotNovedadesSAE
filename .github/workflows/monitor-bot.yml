@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: monitor-novedades-json
+  cancel-in-progress: false
+
 jobs:
   check-updates:
     runs-on: ubuntu-latest
@@ -27,6 +31,7 @@ jobs:
       - name: Ejecutar comprobación y enviar a Telegram
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
         run: node run-check.js
 
       - name: Guardar estado de JSON si hubo cambios
