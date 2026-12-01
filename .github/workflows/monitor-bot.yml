@@ -15,6 +15,7 @@ concurrency:
 jobs:
   check-updates:
     runs-on: ubuntu-latest
+    environment: production
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -31,7 +32,7 @@ jobs:
       - name: Ejecutar comprobación y enviar a Telegram
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          CHAT_ID: ${{ secrets.CHAT_ID }}
+          CHATID: ${{ secrets.CHATID }}
         run: node run-check.js
 
       - name: Guardar estado de JSON si hubo cambios
