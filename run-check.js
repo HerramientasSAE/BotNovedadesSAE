@@ -15,7 +15,7 @@ async function main() {
 
   console.log('1. Consultando Web Novedades...');
   await consultaWeb.consultaWeb();
-  await esperar(2000);
+  await esperar(20000);
 
   console.log('2. Comparando Novedades...');
   const actualiza = await comparaGuarda.comparaGuarda('novedades.json', 'ultimo.json');
@@ -25,7 +25,7 @@ async function main() {
 
   console.log('3. Consultando Web Noticias...');
   await consultaWeb3.consultaWeb3();
-  await esperar(2000);
+  await esperar(20000);
 
   console.log('4. Comparando Noticias...');
   const actualizaNoticias = await comparaGuarda.comparaGuarda('novedadesNoticias.json', 'ultimoNoticias.json');
